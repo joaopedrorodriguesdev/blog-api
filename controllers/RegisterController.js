@@ -1,7 +1,7 @@
 import User from "../models/User.js";
 
 export default class RegisterController {
-  static registerUser(req, res) {
+  static register(req, res) {
     const data = req.body;
     console.log(data);
     const username = data.username;
