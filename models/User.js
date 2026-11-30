@@ -33,4 +33,14 @@ export default class User {
     const user = db.prepare("SELECT * FROM tb_user WHERE username = ?").get(username);
     return user;
   }
+
+  static verifyUser(email, password) {
+    if(!validateEmail(email) || password == "") return false;
+    const user = db.prepare("SELECT * FROM tb_user WHERE email = ?").get(email);
+    const result = bcrypt.compareSync(password, user.password);
+    if(result) {
+      return user.id;
+    }
+    return false;
+  }
 }
