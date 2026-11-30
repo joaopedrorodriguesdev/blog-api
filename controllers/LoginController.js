@@ -4,8 +4,8 @@ import Env from '../config/Env.js';
 
 export default class LoginController {
   static authenticate(req, res) {
-    const corpo = req.body;
-    const id = User.verifyUser(corpo.email, corpo.password);
+    const body = req.body;
+    const id = User.verifyUser(body.email, body.password);
     if(id) {
       res.status(200);
       const token = jwt.sign({id:id}, Env.jwtSecret, {expiresIn: "1h"});
