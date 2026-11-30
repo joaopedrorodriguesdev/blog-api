@@ -25,10 +25,12 @@ export default class User {
   static getUserByEmail(email) {
     if(!validateEmail(email)) return false;
     const user = db.prepare("SELECT * FROM tb_user WHERE email = ?").get(email);
+    return user;
   }
 
   static getUserByUsername(username) {
     if(username == "") return false;
     const user = db.prepare("SELECT * FROM tb_user WHERE username = ?").get(username);
+    return user;
   }
 }
