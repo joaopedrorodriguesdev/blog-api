@@ -1,0 +1,34 @@
+import bcrypt from "bcryptjs";
+import validateEmail from "../utils/emailValidator.js";
+import db from "../config/Database.js";
+
+export default class User {
+  static createUser(email, password, username) {
+    //Aqui temos que verificar se o email é válido e se ele já existe
+    if(!validateEmail(email)) return false;
+    if(this.getUserByEmail(email) != undefined) return false;
+
+    //Aqui temos que verificar se o usuário já existe(Nome de usuário), e se o nome é válido
+    if(username == "") return false;
+    if(this.getUserByUsername(username) != undefined) return false;
+
+    //Hash da senha
+    const salt = bcrypt.genSaltSync(10);
+    const hash = bcrypt.hashSync(password, salt);
+
+    //Após validar os dados podemos inserir os dados na tabela
+    const info = db.prepare("INSERT INTO tb_user (email, password, username) VALUES (?,?,?)").run(email,hash,username);
+    console.log(info);
+    return true;
+  }
+
+  static getUserByEmail(email) {
+    if(!validateEmail(email)) return false;
+    const user = db.prepare("SELECT * FROM tb_user WHERE email = ?").get(email);
+  }
+
+  static getUserByUsername(username) {
+    if(username == "") return false;
+    const user = db.prepare("SELECT * FROM tb_user WHERE username = ?").get(username);
+  }
+}
