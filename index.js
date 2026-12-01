@@ -17,6 +17,6 @@ app.use(express.json());
 
 app.use('/register', RegisterRoute);
 app.use('/login', LoginRoute);
-app.use('/authorize', PostRoute);
+app.use('/post', PostRoute);
 
 app.listen(Env.port, () => console.log('Hosting on port ' + Env.port));
