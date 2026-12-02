@@ -1,16 +1,18 @@
-import Post from "../models/Post.js";
+import deletePostService from "../services/deletePostService.js";
+import createPostService from "../services/createPostService.js";
 export default class PostController {
   static create(req, res) {
     const body = req.body;
-    if(Post.create(req.id, body.title, body.subtitle, body.body)) {
-      return res.status(201).send();
+    const result = createPostService(req.id, body.title, body.subtitle, body.body)
+    if(result != 400 && result != 500) {
+      res.status(201);
+      return res.json(result);
+    } else {
+      return res.status(result).send();
     }
-    return res.status(400).send();
   }
   static delete(req, res) {
-    if(Post.delete(req.id, req.params.id)) {
-      return res.status(204).send();
-    }
-    return res.status(400).send();
+    const result = deletePostService(req.id, req.params.id);
+    return res.status(result).send();
   }
 }
