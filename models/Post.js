@@ -13,12 +13,31 @@ export default class Post {
     try {
       const info = db.prepare("INSERT INTO tb_post (user_id, title, subtitle, body) VALUES (?,?,?,?)").run(user_id,title,subtitle,body);
       console.log("Post created");
-      console.log(info);
+      console.info(info);
     } catch(error) {
-      console.log(error);
+      console.error(error);
       return false;
     }
 
     return true
+  }
+
+  static delete(user_id, post_id) {
+    if(isNaN(Number(post_id))) return false;
+    if(typeof(user_id) != "number") return false;
+    try {
+      const info = db.prepare("DELETE FROM tb_post WHERE user_id = ? AND id = ?").run(user_id,post_id);
+      console.log("Post deleted");
+      console.info(info);
+    } catch(error) {
+      console.error(error);
+      return false;
+    }
+
+    return true;
+  }
+
+  static search(post_id) {
+    //Fazer lógica de buscar e retornar os dados do post
   }
 }
