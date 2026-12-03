@@ -9,6 +9,7 @@ export default class Post {
     if(typeof(body) != "string") return 400;
 
     if(title.length == 0 || subtitle.length == 0 || body.length == 0) return false;
+    if(title.length > 120 || subtitle.length > 120 || body.length > 255) return false;
 
     try {
       const info = db.prepare("INSERT INTO tb_post (user_id, title, subtitle, body) VALUES (?,?,?,?)").run(user_id,title,subtitle,body);
