@@ -12,6 +12,7 @@ export default class User {
     if(username == "") return false;
     if(this.getUserByUsername(username) != undefined) return false;
     if(username.includes(" ")) return false;
+    if(password.includes(" ")) return false;
 
     if(username.length > 80) return false;
     if(email.length > 255) return false;
