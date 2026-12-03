@@ -87,4 +87,14 @@ export default class Post {
       return 500;
     }
   }
+
+  static searchByLimitAndOffset(limit = 10, offset = 0) {
+    try {
+      const info = db.prepare("SELECT * FROM tb_post ORDER BY id DESC LIMIT ? OFFSET ?").all(limit, offset);
+      return info;
+    } catch(error) {
+      console.error(error);
+      return 500;
+    }
+  }
 }

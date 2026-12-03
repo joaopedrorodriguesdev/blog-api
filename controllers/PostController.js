@@ -2,6 +2,7 @@ import deletePostService from "../services/deletePostService.js";
 import createPostService from "../services/createPostService.js";
 import getPostByIdService from "../services/getPostByIdService.js";
 import Post from '../models/Post.js';
+import getPostsByPageService from "../services/getPostsByPageService.js";
 export default class PostController {
   static create(req, res) {
     const body = req.body;
@@ -18,8 +19,11 @@ export default class PostController {
     return res.status(result).send();
   }
   static page(req, res) {
-    //Pegar id min e max, e ir incrementando de 5 em 5 baseado no número da página
-    //Fórmula (min(id) + 5 * (numPag - 1))
+    const pageNum = req.params.page;
+    const result = getPostsByPageService(pageNum);
+    if(result == 400) return res.status(result).send();
+    if(result == 500) return res.status(result).send();
+    return res.json(result);
   }
   static getById(req, res) {
     if(req.params.id == undefined) return res.status(400).send();
