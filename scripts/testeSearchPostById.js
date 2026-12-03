@@ -1,5 +1,5 @@
 import Post from "../models/Post.js";
 
-const res = Post.searchAll();
+const res = Post.searchByPostId(10);
 
 console.log(res);

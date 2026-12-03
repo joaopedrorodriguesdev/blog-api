@@ -38,7 +38,7 @@ export default class Post {
   }
 
   static searchByPostId(id) {
-    if(isNaN(Number(id))) return false;
+    if(isNaN(Number(id))) return 400;
     try {
       const info = db.prepare("SELECT * FROM tb_post WHERE id = ?").get(id);
       console.info(info);
