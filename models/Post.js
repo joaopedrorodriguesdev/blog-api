@@ -97,4 +97,14 @@ export default class Post {
       return 500;
     }
   }
+
+  static searchByLimitAndOffsetAndUser(limit = 10, offset = 0, username) {
+    try {
+      const info = db.prepare("SELECT tb_post.id AS 'id', tb_post.user_id AS 'user_id', tb_post.title AS 'title', tb_post.subtitle AS 'subtitle', tb_post.body AS 'body' FROM tb_post JOIN tb_user ON tb_post.user_id = tb_user.id WHERE tb_user.username = ? ORDER BY tb_post.id DESC LIMIT ? OFFSET ?").all(username, limit, offset);
+      return info;
+    } catch(error) {
+      console.error(error);
+      return 500;
+    }
+  }
 }

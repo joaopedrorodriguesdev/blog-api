@@ -1,6 +1,7 @@
 import deletePostService from "../services/deletePostService.js";
 import createPostService from "../services/createPostService.js";
 import getPostByIdService from "../services/getPostByIdService.js";
+import getPostByUserService from "../services/getPostByUserService.js";
 import Post from '../models/Post.js';
 import getPostsByPageService from "../services/getPostsByPageService.js";
 export default class PostController {
@@ -32,10 +33,17 @@ export default class PostController {
     const result = getPostByIdService(req.params.id);
     return res.json(result).send();
   }
-
   static latest(req, res) {
     const result = Post.getLatest();
     if(result == 500) return res.status(500).send();
+    return res.json(result);
+  }
+  static getByUser(req, res) {
+    if(req.params.name == undefined) return res.status(400).send();
+    if(req.params.page == undefined) return res.status(400).send();
+    const result = getPostByUserService(req.params.name, req.params.page);
+    if(result == 400) return res.status(result).send();
+    if(result == 500) return res.status(result).send();
     return res.json(result);
   }
 }

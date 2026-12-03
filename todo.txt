@@ -1,7 +1,5 @@
 ========| Projeto em andamento |========
 
-Poder pegar posts de um usuário específico, fazer a mesma lógica da paginação
-
 Não permitir que nomes de usuário tenham espaços
 
 Buscar posts por palavra chave, com paginação
