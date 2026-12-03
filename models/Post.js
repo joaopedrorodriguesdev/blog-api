@@ -12,9 +12,7 @@ export default class Post {
 
     try {
       const info = db.prepare("INSERT INTO tb_post (user_id, title, subtitle, body) VALUES (?,?,?,?)").run(user_id,title,subtitle,body);
-      console.log("Post created");
       //{changes: x, lastInsertedRowiD: y}
-      console.info(info);
       return info;
     } catch(error) {
       console.error(error);
@@ -27,8 +25,6 @@ export default class Post {
     if(isNaN(Number(id))) return false;
     try {
       const info = db.prepare("DELETE FROM tb_post WHERE id = ?").run(id);
-      console.log("Post deleted");
-      console.info(info);
     } catch(error) {
       console.error(error);
       return false;
@@ -41,7 +37,6 @@ export default class Post {
     if(isNaN(Number(id))) return 400;
     try {
       const info = db.prepare("SELECT * FROM tb_post WHERE id = ?").get(id);
-      console.info(info);
       //Retorna undefined se não existe
       //Retorna JSON com dados se existir
       return info;
@@ -54,13 +49,42 @@ export default class Post {
   static searchAll() {
     try {
       const info = db.prepare("SELECT * FROM tb_post").all();
-      console.info(info);
       //Retorna array vazio se não existe
       //Retorna arrays de JSON's com dados se existir
       return info;
     } catch(error) {
       console.error(error);
       return false;
+    }
+  }
+
+  static getMinPostId() {
+    try {
+      const info = db.prepare("SELECT MIN(id) FROM tb_post").get();
+      return info;
+    } catch(error) {
+      console.error(error);
+      return 500;
+    }
+  }
+
+  static getMaxPostId() {
+    try {
+      const info = db.prepare("SELECT MAX(id) FROM tb_post WHERE id > ?").get();
+      return info;
+    } catch(error) {
+      console.error(error);
+      return 500;
+    }
+  }
+
+  static getLatest(limit = 10) {
+    try {
+      const info = db.prepare("SELECT * FROM tb_post ORDER BY id DESC LIMIT ?").all(limit);
+      return info;
+    } catch(error) {
+      console.error(error);
+      return 500;
     }
   }
 }

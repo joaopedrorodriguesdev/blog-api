@@ -18,11 +18,18 @@ export default class PostController {
     return res.status(result).send();
   }
   static page(req, res) {
-    
+    //Pegar id min e max, e ir incrementando de 5 em 5 baseado no número da página
+    //Fórmula (min(id) + 5 * (numPag - 1))
   }
   static getById(req, res) {
     if(req.params.id == undefined) return res.status(400).send();
     const result = getPostByIdService(req.params.id);
     return res.json(result).send();
+  }
+
+  static latest(req, res) {
+    const result = Post.getLatest();
+    if(result == 500) return res.status(500).send();
+    return res.json(result);
   }
 }
