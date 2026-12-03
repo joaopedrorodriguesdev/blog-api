@@ -15,11 +15,13 @@ export default class PostController {
     }
   }
   static delete(req, res) {
+    if(req.params.id == undefined) return res.status(400).send();
     const result = deletePostService(req.id, req.params.id);
     return res.status(result).send();
   }
   static page(req, res) {
     const pageNum = req.params.page;
+    if(pageNum == undefined) return res.status(400).send();
     const result = getPostsByPageService(pageNum);
     if(result == 400) return res.status(result).send();
     if(result == 500) return res.status(result).send();
