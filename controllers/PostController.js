@@ -46,4 +46,15 @@ export default class PostController {
     if(result == 500) return res.status(result).send();
     return res.json(result);
   }
+  static getByKeywords(req, res) {
+    const body = req.body;
+    if(body == undefined) return res.status(400).send();
+    if(body.keywords == undefined) return res.status(400).send();
+    if(Object.keys(body).length > 1) return res.status(400).send();
+    if(typeof(body.keywords != "object")) return res.status(400).send();
+
+    const result = searchByKeywordsService(body.keywords);
+    if (result == 500) return res.status(500).send();
+    return res.json(result);
+  }
 }

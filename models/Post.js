@@ -108,4 +108,23 @@ export default class Post {
       return 500;
     }
   }
+
+  static searchByKeywords(keywords) {
+    let params = [];
+    let sqlQuery = "SELECT * FROM tb_post WHERE ";
+    keywords.map((element) => {
+      sqlQuery += "title LIKE ? OR subtitle LIKE ? OR body LIKE ? OR "
+      for(let i = 0; i < 3; i++) {
+        params.push(`%${element}%`);
+      };
+    });
+    sqlQuery = sqlQuery.slice(0, sqlQuery.length - 3);
+    try {
+      const result = db.prepare(sqlQuery).all(params);
+      return result;
+    } catch(error) {
+      console.log(error);
+      return 500;
+    }
+  }
 }

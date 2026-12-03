@@ -9,5 +9,6 @@ PostRoute.get('/page/{:page}', PostController.page);
 PostRoute.get('/latest', PostController.latest);
 PostRoute.get('/{:id}', PostController.getById);
 PostRoute.get('/user/{:name}/{:page}', PostController.getByUser);
+PostRoute.get('/keywords', PostController.getByKeywords);
 
 export default PostRoute;
