@@ -1,7 +1,7 @@
 import Post from "../models/Post.js";
 export default function searchByKeywordsService(keywords) {
   //As palavras não devem conter espaço, devem haver no máximo 5 palavras, deve ser aditiva, as palavras devem ter no máximo 20 caracteres
-  if(keywords.length > 5) return 400;
+  if(keywords.length > 5 || keywords.length <= 0) return 400;
   let status = 200;
   keywords.map((element) => {
     if(typeof(element) != "string") {

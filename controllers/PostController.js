@@ -4,6 +4,7 @@ import getPostByIdService from "../services/getPostByIdService.js";
 import getPostByUserService from "../services/getPostByUserService.js";
 import Post from '../models/Post.js';
 import getPostsByPageService from "../services/getPostsByPageService.js";
+import searchByKeywordsService from "../services/searchByKeywordsService.js";
 export default class PostController {
   static create(req, res) {
     const body = req.body;
@@ -51,10 +52,10 @@ export default class PostController {
     if(body == undefined) return res.status(400).send();
     if(body.keywords == undefined) return res.status(400).send();
     if(Object.keys(body).length > 1) return res.status(400).send();
-    if(typeof(body.keywords != "object")) return res.status(400).send();
 
     const result = searchByKeywordsService(body.keywords);
     if (result == 500) return res.status(500).send();
+    if (result == 400) return res.status(400).send();
     return res.json(result);
   }
 }
