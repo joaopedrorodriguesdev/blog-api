@@ -1,3 +1,3 @@
 ========| Projeto em andamento |========
 
-Buscar posts por palavra chave, com paginação
+Proteger contra XSS
